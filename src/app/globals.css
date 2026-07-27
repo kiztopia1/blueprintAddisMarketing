@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #06101c;
+  --navy: #0a1c33;
+  --slate: #1a334d;
+  --paper: #eef2f6;
+  --mist: #d5dee8;
+  --cyan: #3db8e0;
+  --cyan-dim: rgba(61, 184, 224, 0.14);
+  --gold: #d4a24a;
+  --white: #f7fafc;
+  --muted: #8aa0b5;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-navy: var(--navy);
+  --color-slate: var(--slate);
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-cyan: var(--cyan);
+  --color-gold: var(--gold);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--cyan);
+  color: var(--ink);
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(var(--cyan-dim) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cyan-dim) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%);
+}
+
+.hero-glow {
+  background:
+    radial-gradient(ellipse 80% 55% at 70% 20%, rgba(61, 184, 224, 0.22), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 15% 80%, rgba(212, 162, 74, 0.12), transparent 50%),
+    radial-gradient(ellipse 100% 80% at 50% 100%, rgba(10, 28, 51, 0.9), transparent 40%);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes draw-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes grid-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-rise-delay-1 {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.animate-rise-delay-2 {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+.animate-rise-delay-3 {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+}
+
+.animate-grid {
+  animation: grid-in 1.4s ease both;
+}
+
+.animate-draw {
+  transform-origin: left;
+  animation: draw-line 1s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.portfolio-row {
+  transition:
+    background 0.35s ease,
+    padding-left 0.35s ease;
+}
+
+.portfolio-row:hover {
+  background: rgba(61, 184, 224, 0.06);
+  padding-left: 0.75rem;
+}
+
+.service-line {
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.service-line:hover {
+  border-color: rgba(61, 184, 224, 0.45);
+  background: rgba(61, 184, 224, 0.04);
+}
